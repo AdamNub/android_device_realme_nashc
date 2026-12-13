@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: 2024 The LineageOS Project
+# SPDX-FileCopyrightText: 2024-2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -60,7 +60,6 @@ PRODUCT_PACKAGES += \
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_BUILD_SUPER_PARTITION := false
-
 PRODUCT_PACKAGES += \
     fastbootd
 
@@ -110,6 +109,7 @@ $(call soong_config_set,livedisplay_sysfs,af_path,/sys/kernel/oplus_display/diml
 $(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
 $(call soong_config_set,livedisplay_sysfs,se_path,/sys/kernel/oplus_display/hbm)
 
+# Media
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/seccomp/,$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy) \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media/,$(TARGET_COPY_OUT_VENDOR)/etc)
@@ -140,6 +140,7 @@ PRODUCT_PACKAGE_OVERLAYS += \
 
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
     $(LOCAL_PATH)/overlay-buildtime
+
 PRODUCT_PACKAGES += \
     ApertureOverlayNashc \
     DeviceAsWebcamOverlayNashc \
@@ -313,5 +314,11 @@ PRODUCT_PACKAGES += \
 
 # Optional OplusCamera standalone port
 ifneq ($(WITH_OPLUS_CAMERA),false)
-$(call inherit-product-if-exists, vendor/realme/nashc-opluscamera/nashc-opluscamera.mk)
+#$(call inherit-product-if-exists, vendor/realme/nashc-opluscamera/nashc-opluscamera.mk)
 endif
+
+# Optional OplusCamera standalone port
+ifneq ($(WITH_OPLUS_CAMERA),false)
+#$(call inherit-product-if-exists, vendor/realme/nashc-opluscamera/nashc-opluscamera.mk)
+endif
+

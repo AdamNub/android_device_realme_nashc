@@ -6,8 +6,6 @@ debug.hwui.skia_use_perfetto_track_events=false
 persist.dbg.volte_avail_ovr=1
 persist.dbg.wfc_avail_ovr=0
 
-# SystemUI
-persist.sysui.disableBlur=true
 
 # Zygote
 zygote.critical_window.minute=10
