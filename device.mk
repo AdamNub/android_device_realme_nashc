@@ -350,3 +350,5 @@ PRODUCT_PACKAGES += \
 ifneq ($(WITH_OPLUS_CAMERA),false)
 $(call inherit-product-if-exists, vendor/realme/nashc-opluscamera/nashc-opluscamera.mk)
 endif
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb

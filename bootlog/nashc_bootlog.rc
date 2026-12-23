@@ -1,5 +1,5 @@
 # /metadata is mounted by first-stage init, before userdata and BPF loading.
-on early-init && property:ro.debuggable=1
+on early-init
     mkdir /metadata/nashc-bootlog 0700 root root
     restorecon_recursive /metadata/nashc-bootlog
     start nashc_bootlog
